@@ -207,8 +207,8 @@ $(document).ready(function () {
             <tbody>  
     `;
 
-    items.forEach(function (item, index) {  
-      invoiceHtml += `  
+    items.forEach(function (item, index) {
+      invoiceHtml += `
         <tr>  
           <td>${index + 1}</td>  
           <td class="invoice-item-name">${item.name}</td>  
@@ -216,10 +216,10 @@ $(document).ready(function () {
           <td class="text-right">₹${Math.round(item.price)}</td>  
           <td class="text-right">₹${Math.round(item.price * item.qty)}</td>  
         </tr>  
-      `;  
-    });  
+      `;
+    });
 
-    invoiceHtml += `  
+    invoiceHtml += `
             </tbody>  
           </table>  
           <div class="footer-line"><span>T QTY:</span><span>${totalQty}</span></div>  
@@ -238,6 +238,7 @@ $(document).ready(function () {
 
     var popup = window.open("", "_blank", "width=460,height=720");
     popup.document.open();
+    
     popup.document.write(`
       <!DOCTYPE html>  
       <html>  
@@ -247,13 +248,13 @@ $(document).ready(function () {
           <link rel="preconnect" href="https://fonts.googleapis.com">  
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
           <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">  
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"><\/script>  
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>  
           <style>  
             body {  
               font-family: 'Courier New', Courier, monospace;  
               background: #fff;  
               margin: 0;  
-              padding: 0;  /* Changed to 0 to prevent extra space */
+              padding: 0;
               display: flex;  
               justify-content: center;  
             }  
@@ -268,7 +269,7 @@ $(document).ready(function () {
               font-weight: 900;  
               border: none;  
               font-family: 'Courier New', Courier, monospace;  
-              box-sizing: border-box; /* Crucial for width calculation */
+              box-sizing: border-box;
             }  
               
             hr {  
@@ -287,7 +288,7 @@ $(document).ready(function () {
             table {  
               width: 100%;  
               border-collapse: collapse;  
-              font-size: 14px; /* Slightly reduced */
+              font-size: 14px; 
               font-weight: 800;  
               margin: 2px 0;  
               table-layout: fixed;  
@@ -297,7 +298,6 @@ $(document).ready(function () {
               border-bottom: 1.5px dotted #666;  
               word-wrap: break-word;  
               overflow-wrap: break-word;  
-              /* Removed white-space: nowrap to allow wrapping and prevent pushing out of bounds */
             }  
             th {  
               text-align: left;  
@@ -318,6 +318,82 @@ $(document).ready(function () {
               text-align: left !important;  
               line-height: 1.2;  
               white-space: normal;  
+            }  
+            .footer-line {  
+              display: flex;  
+              justify-content: space-between;  
+              font-weight: 900;  
+              margin: 5px 0;  
+              font-size: 16px;  
+            }  
+            .total-line {  
+              font-weight: 900;  
+              font-size: 18px;  
+              border-top: 3px solid #000;  
+              padding-top: 5px;  
+              margin-top: 5px;  
+              letter-spacing: 0.2px;  
+            }  
+            .thanks {  
+              text-align: center;  
+              font-weight: 900;  
+              margin-top: 10px;  
+              font-size: 16px;  
+              letter-spacing: 1px;  
+            }  
+            .print-btn {  
+              text-align: center;  
+              margin-top: 14px;  
+            }  
+            .print-btn button {  
+              background: #000;  
+              color: #fff;  
+              border: none;  
+              padding: 8px 20px;  
+              font-size: 14px;  
+              font-weight: bold;  
+              cursor: pointer;  
+              border-radius: 4px;  
+            }  
+            .print-btn button:hover {  
+              background: #333;  
+            }  
+            @media print {  
+              body { padding: 0; background: #fff; }  
+              .print-btn { display: none; }  
+              .invoice-container { border: none; }  
+            }  
+          </style>  
+        </head>  
+        <body>  
+          ${invoiceHtml}  
+          <script>  
+            window.onload = function() {  
+              var element = document.getElementById('thermal-invoice');  
+              var opt = {  
+                margin:       0, 
+                filename:     '${filename}',  
+                image:        { type: 'jpeg', quality: 1 },  
+                html2canvas:  { 
+                  scale: 2, 
+                  useCORS: true, 
+                  scrollX: 0, 
+                  scrollY: 0,
+                  windowWidth: element.scrollWidth, 
+                  windowHeight: element.scrollHeight
+                },  
+                jsPDF:        { unit: 'mm', format: [80, 300], orientation: 'portrait' }  
+              };  
+              html2pdf().set(opt).from(element).save();  
+            };  
+          </script>  
+        </body>  
+      </html>  
+    `);
+    
+    popup.document.close();
+  }
+});   white-space: normal;  
             }  
             .footer-line {  
               display: flex;  

@@ -232,7 +232,6 @@ body {
   font-weight: 900;
   border: 1px solid #ccc;
   font-family: "Courier New", Courier, monospace;
-  box-sizing: border-box; /* Important: prevents padding from adding to total width */
 }
 
 .invoice-container .shop-name {
@@ -282,7 +281,7 @@ body {
   font-size: 16px;
   font-weight: 800;
   margin: 8px 0;
-  table-layout: fixed; /* prevents overflow */
+  table-layout: fixed;
 }
 
 .invoice-container th,

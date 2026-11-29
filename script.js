@@ -4,6 +4,9 @@ $(document).ready(function () {
   var prevDues = 0;
   var amountPaid = 0;
 
+  // ============================
+  // EVENT BINDINGS
+  // ============================
   $("#item-form").on("submit", addItemToCart);
   $("#cart-table").on("click", ".btn-danger", removeItemFromCart);
   $("#generate-invoice").on("click", generateInvoice);
@@ -15,6 +18,9 @@ $(document).ready(function () {
     }
   });
 
+  // ============================
+  // ADD ITEM
+  // ============================
   function addItemToCart(event) {
     event.preventDefault();
 
@@ -60,9 +66,13 @@ $(document).ready(function () {
     }
   }
 
+  // ============================
+  // REMOVE ITEM
+  // ============================
   function removeItemFromCart() {
     var row = $(this).closest("tr");
     var index = row.index();
+
     if (index >= 0) {
       items.splice(index, 1);
       row.remove();
@@ -72,6 +82,9 @@ $(document).ready(function () {
     }
   }
 
+  // ============================
+  // TOTALS / CALCULATIONS
+  // ============================
   function updateTotalCost() {
     var totalCost = 0;
     items.forEach(function (item) {
@@ -80,15 +93,13 @@ $(document).ready(function () {
     $("#total-cost").text("₹" + totalCost.toFixed(2));
   }
 
-  $("#prev-dues").on("input", function () {
-    prevDues = parseFloat($(this).val()) || 0;
-    updateTotalAmt();
-  });
-
-  $("#amount-paid").on("input", function () {
-    amountPaid = parseFloat($(this).val()) || 0;
-    updateCurrentDue();
-  });
+  function updateTotalQty() {
+    var totalQty = 0;
+    items.forEach(function (item) {
+      totalQty += item.qty;
+    });
+    $("#total-qty").text(totalQty);
+  }
 
   function updateTotalAmt() {
     var totalAmt = 0;
@@ -110,14 +121,26 @@ $(document).ready(function () {
     $("#current-due").text("₹" + currentDue.toFixed(2));
   }
 
-  function updateTotalQty() {
-    var totalQty = 0;
-    items.forEach(function (item) {
-      totalQty += item.qty;
-    });
-    $("#total-qty").text(totalQty);
-  }
+  // ============================
+  // INPUT LISTENERS
+  // ============================
+  $("#prev-dues").on("input", function () {
+    prevDues = parseFloat($(this).val()) || 0;
+    updateTotalAmt();
+  });
 
+  $("#amount-paid").on("input", function () {
+    amountPaid = parseFloat($(this).val()) || 0;
+    updateCurrentDue();
+  });
+
+  $("#customer-name").on("input", function () {
+    customerName = $(this).val().trim();
+  });
+
+  // ============================
+  // HELPERS
+  // ============================
   function getCurrentDate() {
     var currentDate = new Date();
     var dd = String(currentDate.getDate()).padStart(2, "0");
@@ -142,10 +165,9 @@ $(document).ready(function () {
     return totalCost;
   }
 
-  $("#customer-name").on("input", function () {
-    customerName = $(this).val().trim();
-  });
-
+  // ============================
+  // GENERATE INVOICE
+  // ============================
   function generateInvoice() {
     if (items.length === 0) {
       alert("No items added.");
@@ -174,13 +196,16 @@ $(document).ready(function () {
     var safeName = customerName.replace(/[^a-zA-Z0-9]/g, "_");
     var filename = safeName + "_" + dateStr.replace(/\//g, "-") + ".pdf";
 
+    // ============================
+    // BUILD INVOICE HTML
+    // ============================
     var invoiceHtml = `
       <div class="invoice-container" id="thermal-invoice">
         <div class="container mt-1">
-          <h3 class="shop-title text-center mb-0">
+          <h3 class="shop-title text-center mb-0" id="savePdfButton">
             <img src="1770261049335.jpg"
-              alt="logo"
-              style="width:295px; height:85px; display:block; margin:0 auto;" />
+                 alt="logo"
+                 style="width:295px; height:85px; display:block; margin:0 auto;" />
           </h3>
 
           <div class="bill-row">
@@ -224,13 +249,17 @@ $(document).ready(function () {
     invoiceHtml += `
             </tbody>
           </table>
+
           <div class="footer-line"><span>T QTY:</span><span>${totalQty}</span></div>
           <div class="footer-line total-line"><span>Prev. Dues:</span><span>₹${Math.round(prevDues)}</span></div>
           <div class="footer-line"><span>TOTAL:</span><span>₹${Math.round(totalAmt)}</span></div>
           <div class="footer-line"><span>Amount Paid:</span><span>₹${Math.round(amountPaid)}</span></div>
           <div class="footer-line"><span>Current Due:</span><span>₹${Math.round(currentDue)}</span></div>
+
           <hr />
+
           <div class="thanks">THANKS FOR VISIT</div>
+
           <div class="print-btn">
             <button onclick="window.print()"><i class="fas fa-print"></i> PRINT</button>
           </div>
@@ -238,6 +267,9 @@ $(document).ready(function () {
       </div>
     `;
 
+    // ============================
+    // OPEN POPUP WINDOW
+    // ============================
     var popup = window.open("", "_blank", "width=460,height=720");
     popup.document.open();
     popup.document.write(`
@@ -246,10 +278,12 @@ $(document).ready(function () {
         <head>
           <meta charset="UTF-8">
           <title>${filename}</title>
+
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
           <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
           <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"><\/script>
+
           <style>
             body {
               font-family: 'Courier New', Courier, monospace;
@@ -259,6 +293,7 @@ $(document).ready(function () {
               display: flex;
               justify-content: center;
             }
+
             .invoice-container {
               width: 80mm;
               max-width: 80mm;
@@ -271,12 +306,14 @@ $(document).ready(function () {
               border: 1px solid #ccc;
               font-family: 'Courier New', Courier, monospace;
             }
+
             hr {
               border: none;
               border-top: 2px dashed #000;
               margin: 8px 0;
               opacity: 0.9;
             }
+
             .bill-row {
               display: flex;
               justify-content: space-between;
@@ -284,6 +321,7 @@ $(document).ready(function () {
               font-weight: 900;
               margin: 2px 0;
             }
+
             table {
               width: 100%;
               border-collapse: collapse;
@@ -292,6 +330,7 @@ $(document).ready(function () {
               margin: 2px 0;
               table-layout: fixed;
             }
+
             th, td {
               padding: 2px 1px;
               border-bottom: 1.5px dotted #666;
@@ -299,6 +338,7 @@ $(document).ready(function () {
               overflow-wrap: break-word;
               white-space: nowrap;
             }
+
             th {
               text-align: left;
               font-weight: 900;
@@ -307,9 +347,11 @@ $(document).ready(function () {
               text-transform: uppercase;
               letter-spacing: 0.4px;
             }
+
             .text-right {
               text-align: right;
             }
+
             .invoice-item-name {
               text-transform: uppercase;
               font-weight: 900;
@@ -319,6 +361,7 @@ $(document).ready(function () {
               line-height: 1.2;
               white-space: normal;
             }
+
             .footer-line {
               display: flex;
               justify-content: space-between;
@@ -326,6 +369,7 @@ $(document).ready(function () {
               margin: 5px 0;
               font-size: 17px;
             }
+
             .total-line {
               font-weight: 900;
               font-size: 20px;
@@ -333,6 +377,64 @@ $(document).ready(function () {
               padding-top: 5px;
               margin-top: 5px;
               letter-spacing: 0.2px;
+            }
+
+            .thanks {
+              text-align: center;
+              font-weight: 900;
+              margin-top: 10px;
+              font-size: 17px;
+              letter-spacing: 1px;
+            }
+
+            .print-btn {
+              text-align: center;
+              margin-top: 14px;
+            }
+
+            .print-btn button {
+              background: #000;
+              color: #fff;
+              border: none;
+              padding: 8px 20px;
+              font-size: 14px;
+              font-weight: bold;
+              cursor: pointer;
+              border-radius: 4px;
+            }
+
+            .print-btn button:hover {
+              background: #333;
+            }
+
+            @media print {
+              body { padding: 0; background: #fff; }
+              .print-btn { display: none; }
+              .invoice-container { border: none; }
+            }
+          </style>
+        </head>
+        <body>
+          ${invoiceHtml}
+          <script>
+            window.onload = function() {
+              var element = document.getElementById('thermal-invoice');
+              var opt = {
+                margin:       0.05,
+                filename:     '${filename}',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 3, letterRendering: true, useCORS: true },
+                jsPDF:        { unit: 'mm', format: [80, 260], orientation: 'portrait' }
+              };
+              html2pdf().set(opt).from(element).save();
+            };
+          <\/script>
+        </body>
+      </html>
+    `);
+    popup.document.close();
+  }
+});          letter-spacing: 0.2px;
             }
             .thanks {
               text-align: center;

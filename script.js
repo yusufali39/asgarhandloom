@@ -385,6 +385,59 @@ $(document).ready(function () {
     `);
     popup.document.close();
   }
+});          letter-spacing: 0.2px;
+            }
+            .thanks {
+              text-align: center;
+              font-weight: 900;
+              margin-top: 10px;
+              font-size: 17px;
+              letter-spacing: 1px;
+            }
+            .print-btn {
+              text-align: center;
+              margin-top: 14px;
+            }
+            .print-btn button {
+              background: #000;
+              color: #fff;
+              border: none;
+              padding: 8px 20px;
+              font-size: 14px;
+              font-weight: bold;
+              cursor: pointer;
+              border-radius: 4px;
+            }
+            .print-btn button:hover {
+              background: #333;
+            }
+            @media print {
+              body { padding: 0; background: #fff; }
+              .print-btn { display: none; }
+              .invoice-container { border: none; }
+            }
+          </style>
+        </head>
+        <body>
+          ${invoiceHtml}
+          <script>
+            window.onload = function() {
+              var element = document.getElementById('thermal-invoice');
+              var opt = {
+                margin:       0.05,
+                filename:     '${filename}',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 3, letterRendering: true, useCORS: true },
+                jsPDF:        { unit: 'mm', format: [80, 260], orientation: 'portrait' }
+              };
+              html2pdf().set(opt).from(element).save();
+            };
+          <\/script>
+        </body>
+      </html>
+    `);
+    popup.document.close();
+  }
 });px 0;  
               font-size: 16px;  
             }  

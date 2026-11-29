@@ -178,9 +178,9 @@ $(document).ready(function () {
       <div class="invoice-container" id="thermal-invoice">
         <div class="container mt-1">
       <h3 class="shop-title text-center mb-0" id="savePdfButton"> 
-      <img src="1770261049335.jpg" 
-     alt="logo" style="width:295px; height:85px; display:block; margin:0 auto;" /> </h3>
-
+      <img src="1770261049335.jpg"
+alt="logo"
+style="width:100%; max-width:100%; height:auto; display:block; margin:0 auto;" />
         <div class="bill-row">
           <span></span>
           <span>TM: ${timeStr}</span>
@@ -370,12 +370,31 @@ $(document).ready(function () {
             window.onload = function() {
               var element = document.getElementById('thermal-invoice');
               var opt = {
-                margin:       0.05,
-                filename:     '${filename}',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 3, letterRendering: true, useCORS: true },
-                jsPDF:        { unit: 'mm', format: [80, 260], orientation: 'portrait' }
-              };
+  margin: 0,
+  filename: '${filename}',
+  image: {
+    type: 'jpeg',
+    quality: 1
+  },
+  html2canvas: {
+    scale: 3,
+    useCORS: true,
+    logging: false,
+    scrollX: 0,
+    scrollY: 0
+  },
+  jsPDF: {
+    unit: 'mm',
+    format: [80, 260],
+    orientation: 'portrait',
+    compress: true
+  }
+};
+
+html2pdf()
+  .set(opt)
+  .from(element)
+  .save();
               html2pdf().set(opt).from(element).save();
             };
           <\/script>

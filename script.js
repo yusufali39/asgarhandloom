@@ -177,162 +177,223 @@ $(document).ready(function () {
     var invoiceHtml = `
       <div class="invoice-container" id="thermal-invoice">
         <div class="container mt-1">
-          <h3 class="shop-title text-center mb-0">
-            <img src="1770261049335.jpg"
-              alt="logo"
-              style="width:295px; height:85px; display:block; margin:0 auto;" />
-          </h3>
+          <h3 class="shop-title text-center mb-0">   
+            <img src="1770261049335.jpg" alt="logo" style="width:295px; height:85px; display:block; margin:0 auto;" /> 
+          </h3>  
 
-          <div class="bill-row">
-            <span></span>
-            <span>TM: ${timeStr}</span>
-            <span>${dateStr}</span>
-          </div>
+          <div class="bill-row">  
+            <span></span>  
+            <span>TM: ${timeStr}</span>  
+            <span>${dateStr}</span>  
+          </div>  
 
-          <hr />
-
-          <div class="bill-row">
-            <span>Bill To: ${customerName}</span>
-          </div>
-          <hr />
-
-          <table>
-            <thead>
-              <tr>
-                <th style="width:8%;">SN</th>
-                <th style="width:42%;">ITEMS</th>
-                <th style="width:10%; text-align:right;">QTY</th>
-                <th style="width:20%; text-align:right;">RATE</th>
-                <th style="width:20%; text-align:right;">AMNT</th>
-              </tr>
-            </thead>
-            <tbody>
+          <hr />  
+            
+          <div class="bill-row">  
+            <span>Bill To: ${customerName}</span>  
+          </div>  
+          <hr />  
+            
+          <table>  
+            <thead>  
+              <tr>  
+                <th style="width:8%;">SN</th>  
+                <th style="width:42%;">ITEMS</th>  
+                <th style="width:10%; text-align:right;">QTY</th>  
+                <th style="width:20%; text-align:right;">RATE</th>  
+                <th style="width:20%; text-align:right;">AMNT</th>  
+              </tr>  
+            </thead>  
+            <tbody>  
     `;
 
-    items.forEach(function (item, index) {
-      invoiceHtml += `
-        <tr>
-          <td>${index + 1}</td>
-          <td class="invoice-item-name">${item.name}</td>
-          <td class="text-right">${item.qty}</td>
-          <td class="text-right">₹${Math.round(item.price)}</td>
-          <td class="text-right">₹${Math.round(item.price * item.qty)}</td>
-        </tr>
-      `;
-    });
+    items.forEach(function (item, index) {  
+      invoiceHtml += `  
+        <tr>  
+          <td>${index + 1}</td>  
+          <td class="invoice-item-name">${item.name}</td>  
+          <td class="text-right">${item.qty}</td>  
+          <td class="text-right">₹${Math.round(item.price)}</td>  
+          <td class="text-right">₹${Math.round(item.price * item.qty)}</td>  
+        </tr>  
+      `;  
+    });  
 
-    invoiceHtml += `
-            </tbody>
-          </table>
-          <div class="footer-line"><span>T QTY:</span><span>${totalQty}</span></div>
-          <div class="footer-line total-line"><span>Prev. Dues:</span><span>₹${Math.round(prevDues)}</span></div>
-          <div class="footer-line"><span>TOTAL:</span><span>₹${Math.round(totalAmt)}</span></div>
-          <div class="footer-line"><span>Amount Paid:</span><span>₹${Math.round(amountPaid)}</span></div>
-          <div class="footer-line"><span>Current Due:</span><span>₹${Math.round(currentDue)}</span></div>
-          <hr />
-          <div class="thanks">THANKS FOR VISIT</div>
-          <div class="print-btn">
-            <button onclick="window.print()"><i class="fas fa-print"></i> PRINT</button>
-          </div>
+    invoiceHtml += `  
+            </tbody>  
+          </table>  
+          <div class="footer-line"><span>T QTY:</span><span>${totalQty}</span></div>  
+          <div class="footer-line total-line"><span>Prev. Dues:</span><span>₹${Math.round(prevDues)}</span></div>  
+          <div class="footer-line"><span>TOTAL:</span><span>₹${Math.round(totalAmt)}</span></div>  
+          <div class="footer-line"><span>Amount Paid:</span><span>₹${Math.round(amountPaid)}</span></div>  
+          <div class="footer-line"><span>Current Due:</span><span>₹${Math.round(currentDue)}</span></div>  
+          <hr />  
+          <div class="thanks">THANKS FOR VISIT</div>  
+          <div class="print-btn">  
+            <button onclick="window.print()"><i class="fas fa-print"></i> PRINT</button>  
+          </div>  
         </div>
-      </div>
+      </div>  
     `;
 
     var popup = window.open("", "_blank", "width=460,height=720");
     popup.document.open();
     popup.document.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="UTF-8">
-          <title>${filename}</title>
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"><\/script>
-          <style>
-            body {
-              font-family: 'Courier New', Courier, monospace;
-              background: #fff;
-              margin: 0;
-              padding: 8px;
-              display: flex;
-              justify-content: center;
-            }
-            .invoice-container {
-              width: 80mm;
-              max-width: 80mm;
-              background: #fff;
-              padding: 8px 6px 12px;
-              font-size: 17px;
-              line-height: 1.5;
-              color: #000;
-              font-weight: 900;
-              border: 1px solid #ccc;
-              font-family: 'Courier New', Courier, monospace;
-            }
-            hr {
-              border: none;
-              border-top: 2px dashed #000;
-              margin: 8px 0;
-              opacity: 0.9;
-            }
-            .bill-row {
-              display: flex;
-              justify-content: space-between;
-              font-size: 20px;
-              font-weight: 900;
-              margin: 2px 0;
-            }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-              font-size: 15px;
-              font-weight: 800;
-              margin: 2px 0;
-              table-layout: fixed;
-            }
-            th, td {
-              padding: 2px 1px;
-              border-bottom: 1.5px dotted #666;
-              word-wrap: break-word;
-              overflow-wrap: break-word;
-              white-space: nowrap;
-            }
-            th {
-              text-align: left;
-              font-weight: 900;
-              border-bottom: 2.5px solid #000;
-              font-size: 16px;
-              text-transform: uppercase;
-              letter-spacing: 0.4px;
-            }
-            .text-right {
-              text-align: right;
-            }
-            .invoice-item-name {
-              text-transform: uppercase;
-              font-weight: 900;
-              font-size: 15px;
-              letter-spacing: 0.1px;
-              text-align: left !important;
-              line-height: 1.2;
-              white-space: normal;
-            }
-            .footer-line {
-              display: flex;
-              justify-content: space-between;
-              font-weight: 900;
-              margin: 5px 0;
-              font-size: 17px;
-            }
-            .total-line {
-              font-weight: 900;
-              font-size: 20px;
-              border-top: 3px solid #000;
-              padding-top: 5px;
-              margin-top: 5px;
-              letter-spacing: 0.2px;
+      <!DOCTYPE html>  
+      <html>  
+        <head>  
+          <meta charset="UTF-8">  
+          <title>${filename}</title>  
+          <link rel="preconnect" href="https://fonts.googleapis.com">  
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+          <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">  
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"><\/script>  
+          <style>  
+            body {  
+              font-family: 'Courier New', Courier, monospace;  
+              background: #fff;  
+              margin: 0;  
+              padding: 0;  /* Changed to 0 to prevent extra space */
+              display: flex;  
+              justify-content: center;  
+            }  
+            .invoice-container {  
+              width: 80mm;  
+              max-width: 80mm;  
+              background: #fff;  
+              padding: 10px 8px;  
+              font-size: 16px;  
+              line-height: 1.4;  
+              color: #000;  
+              font-weight: 900;  
+              border: none;  
+              font-family: 'Courier New', Courier, monospace;  
+              box-sizing: border-box; /* Crucial for width calculation */
+            }  
+              
+            hr {  
+              border: none;  
+              border-top: 2px dashed #000;  
+              margin: 8px 0;  
+              opacity: 0.9;  
+            }  
+            .bill-row {  
+              display: flex;  
+              justify-content: space-between;  
+              font-size: 18px;  
+              font-weight: 900;  
+              margin: 2px 0;  
+            }  
+            table {  
+              width: 100%;  
+              border-collapse: collapse;  
+              font-size: 14px; /* Slightly reduced */
+              font-weight: 800;  
+              margin: 2px 0;  
+              table-layout: fixed;  
+            }  
+            th, td {  
+              padding: 4px 2px;  
+              border-bottom: 1.5px dotted #666;  
+              word-wrap: break-word;  
+              overflow-wrap: break-word;  
+              /* Removed white-space: nowrap to allow wrapping and prevent pushing out of bounds */
+            }  
+            th {  
+              text-align: left;  
+              font-weight: 900;  
+              border-bottom: 2.5px solid #000;  
+              font-size: 15px;  
+              text-transform: uppercase;  
+              letter-spacing: 0.4px;  
+            }  
+            .text-right {  
+              text-align: right;  
+            }  
+            .invoice-item-name {  
+              text-transform: uppercase;  
+              font-weight: 900;  
+              font-size: 15px;  
+              letter-spacing: 0.1px;  
+              text-align: left !important;  
+              line-height: 1.2;  
+              white-space: normal;  
+            }  
+            .footer-line {  
+              display: flex;  
+              justify-content: space-between;  
+              font-weight: 900;  
+              margin: 5px 0;  
+              font-size: 16px;  
+            }  
+            .total-line {  
+              font-weight: 900;  
+              font-size: 18px;  
+              border-top: 3px solid #000;  
+              padding-top: 5px;  
+              margin-top: 5px;  
+              letter-spacing: 0.2px;  
+            }  
+            .thanks {  
+              text-align: center;  
+              font-weight: 900;  
+              margin-top: 10px;  
+              font-size: 16px;  
+              letter-spacing: 1px;  
+            }  
+            .print-btn {  
+              text-align: center;  
+              margin-top: 14px;  
+            }  
+            .print-btn button {  
+              background: #000;  
+              color: #fff;  
+              border: none;  
+              padding: 8px 20px;  
+              font-size: 14px;  
+              font-weight: bold;  
+              cursor: pointer;  
+              border-radius: 4px;  
+            }  
+            .print-btn button:hover {  
+              background: #333;  
+            }  
+            @media print {  
+              body { padding: 0; background: #fff; }  
+              .print-btn { display: none; }  
+              .invoice-container { border: none; }  
+            }  
+          </style>  
+        </head>  
+        <body>  
+          ${invoiceHtml}  
+          <script>  
+            window.onload = function() {  
+              var element = document.getElementById('thermal-invoice');  
+              var opt = {  
+                margin:       0, // Set to 0 for precise thermal sizing
+                filename:     '${filename}',  
+                image:        { type: 'jpeg', quality: 1 },  
+                // The fix for the cutting off issue:
+                html2canvas:  { 
+                  scale: 2, 
+                  useCORS: true, 
+                  scrollX: 0, 
+                  scrollY: 0,
+                  windowWidth: element.scrollWidth, // force exact width
+                  windowHeight: element.scrollHeight
+                },  
+                jsPDF:        { unit: 'mm', format: [80, 300], orientation: 'portrait' }  // Increased height to 300mm to prevent page breaks
+              };  
+              html2pdf().set(opt).from(element).save();  
+            };  
+          <\/script>  
+        </body>  
+      </html>  
+    `);
+    popup.document.close();
+  }
+});          letter-spacing: 0.2px;
             }
             .thanks {
               text-align: center;

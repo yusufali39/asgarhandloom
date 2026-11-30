@@ -1,390 +1,461 @@
 /* ============================
-BASE / RESET
-============================ */
+   BASE / RESET (Main App UI)
+   ============================ */
 body {
-background: #f4f6f9;
-font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
 }
+* { color: #1a1a1a; }
 
-* {
-  color: #1a1a1a;
-}
-
-/* ============================
-PAGE LAYOUT
-============================ */
 .app-wrapper {
-max-width: 1100px;
-padding-top: 20px;
-padding-bottom: 40px;
+  max-width: 1100px;
+  padding-top: 20px;
+  padding-bottom: 40px;
 }
 
 .header-bar {
-margin-bottom: 20px;
-padding: 18px 10px;
-background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-border-radius: 14px;
-box-shadow: 0 6px 18px rgba(13, 110, 253, 0.25);
+  margin-bottom: 20px;
+  padding: 18px 10px;
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(13, 110, 253, 0.25);
 }
 
 .shop-heading {
-font-family: "Playfair Display", serif;
-font-weight: 700;
-letter-spacing: 1.5px;
-color: #fff !important;
-margin: 0;
-font-size: 30px;
-text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #fff !important;
+  margin: 0;
+  font-size: 30px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .sub-heading {
-color: #e8f1ff !important;
-font-size: 13px;
-margin: 4px 0 0;
-letter-spacing: 0.5px;
+  color: #e8f1ff !important;
+  font-size: 13px;
+  margin: 4px 0 0;
+  letter-spacing: 0.5px;
 }
 
 /* ============================
-GENERATE BUTTON
-============================ */
+   GENERATE BUTTON
+   ============================ */
 .generate-btn {
-display: flex;
-margin: 0 auto 22px;
-font-weight: 700;
-letter-spacing: 0.5px;
-padding: 10px 26px;
-border-radius: 10px;
-box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
-transition: transform 0.15s ease;
+  display: flex;
+  margin: 0 auto 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 10px 26px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+  transition: transform 0.15s ease;
 }
-
 .generate-btn:hover {
-transform: translateY(-2px);
+  transform: translateY(-2px);
 }
 
 /* ============================
-CARD UI
-============================ */
+   CARD UI
+   ============================ */
 .ui-card {
-border: none;
-border-radius: 14px;
-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-overflow: hidden;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
 
 .ui-card-header {
-background: #1f2937;
-color: #fff !important;
-font-weight: 700;
-font-size: 14px;
-letter-spacing: 0.8px;
-text-transform: uppercase;
-padding: 12px 16px;
-border: none;
+  background: #1f2937;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border: none;
 }
-
 .ui-card-header i {
-color: #38bdf8 !important;
-margin-right: 6px;
+  color: #38bdf8 !important;
+  margin-right: 6px;
 }
 
 /* ============================
-FORM
-============================ */
+   FORM
+   ============================ */
 .form-label {
-font-weight: 600;
-font-size: 13px;
-color: #374151;
-margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 4px;
 }
-
 .form-label i {
-color: #0d6efd;
-width: 16px;
+  color: #0d6efd;
+  width: 16px;
 }
 
 .ui-input {
-border-radius: 10px;
-border: 1.5px solid #d1d5db;
-padding: 9px 12px;
-font-size: 14px;
-transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  padding: 9px 12px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
 .ui-input:focus {
-border-color: #0d6efd;
-box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
 }
 
 .ui-add-btn {
-border-radius: 10px;
-font-weight: 700;
-letter-spacing: 0.5px;
-padding: 10px;
-background: linear-gradient(135deg, #2563eb, #1d4ed8);
-border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
 }
 
 /* ============================
-CART TABLE
-============================ */
+   CART TABLE
+   ============================ */
 .ui-table {
-font-size: 13px;
+  font-size: 13px;
 }
-
 .ui-table thead th {
-background: #f1f5f9;
-color: #334155;
-font-weight: 700;
-text-transform: uppercase;
-font-size: 11px;
-letter-spacing: 0.5px;
-border-bottom: 2px solid #cbd5e1;
-padding: 10px 8px;
-text-align: center;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 10px 8px;
+  text-align: center;
 }
-
 .ui-table tbody td {
-padding: 10px 8px;
-vertical-align: middle;
-text-align: center;
-border-bottom: 1px solid #e5e7eb;
+  padding: 10px 8px;
+  vertical-align: middle;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
 }
-
 .ui-table tbody tr:hover {
-background: #f8fafc;
+  background: #f8fafc;
 }
 
 .cart-item-name {
-text-transform: uppercase;
-font-weight: 800;
-font-size: 15px;
-letter-spacing: 0.6px;
-color: #0f172a;
-text-align: left !important;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+  color: #0f172a;
+  text-align: left !important;
 }
 
 .cart-price,
 .cart-qty,
 .cart-amount {
-font-weight: 600;
-color: #334155;
+  font-weight: 600;
+  color: #334155;
 }
 
 /* ============================
-SUMMARY CARD
-============================ */
+   SUMMARY CARD
+   ============================ */
 .summary-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 7px 0;
-font-size: 14px;
-font-weight: 600;
-color: #374151;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
 }
-
 .summary-row span:last-child {
-font-weight: 700;
-color: #111827;
+  font-weight: 700;
+  color: #111827;
 }
 
-#total-qty {
-font-size: 18px;
-font-weight: 800;
-color: #0d6efd;
-}
-
+#total-qty,
 #total-cost {
-font-size: 18px;
-font-weight: 800;
-color: #0d6efd;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0d6efd;
 }
 
 .due-row {
-background: #fef3c7;
-border-radius: 8px;
-padding: 9px 12px;
-margin-top: 8px;
+  background: #fef3c7;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 8px;
 }
-
 .due-row span:last-child {
-color: #b45309;
-font-size: 16px;
-font-weight: 800;
+  color: #b45309;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .total-row {
-background: #1f2937;
-border-radius: 10px;
-padding: 12px 14px;
-margin-top: 8px;
+  background: #1f2937;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 8px;
 }
-
 .total-row span {
-color: #fff !important;
-font-size: 18px;
-font-weight: 800;
-letter-spacing: 0.5px;
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 /* ============================
-THERMAL INVOICE (80mm) — EXTRA BIG & BOLD
-============================ */
+   THERMAL RECEIPT STYLES
+   ============================ */
+.thermal-receipt {
+  width: 80mm;
+  background: #fff;
+  padding: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: #000;
+  line-height: 1.2;
+  margin: 0 auto;
+}
+
+.thermal-receipt * {
+  font-weight: 900 !important;
+}
+
+.dotted-line {
+  border-bottom: 2px dotted #000;
+  margin: 4px 0;
+  width: 100%;
+}
+
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+.mb-1 { margin-bottom: 3px; }
+.mb-2 { margin-bottom: 6px; }
+
+.receipt-title {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 4px 0;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.receipt-table th {
+  text-align: left;
+  padding-bottom: 4px;
+}
+
+.receipt-table td {
+  padding: 2px 0;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Column Widths */
+.col-sn   { width: 12%; }
+.col-desc { width: 40%; }
+.col-qty  { width: 15%; }
+.col-rate { width: 16%; }
+.col-amt  { width: 17%; }
+
+.subtot-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.total-row-big {
+  font-size: 20px;
+}
+
+/* ============================
+   THERMAL INVOICE (80mm) — EXTRA BIG & BOLD
+   ============================ */
 .invoice-container {
-max-width: 80mm;
-width: 80mm;
-margin: 0 auto;
-background: #fff;
-padding: 8px 6px 12px;
-font-size: 17px;
-line-height: 1.5;
-color: #000;
-font-weight: 900;
-border: 1px solid #ccc;
-font-family: "Courier New", Courier, monospace;
+  /* FIX: use box-sizing so padding/border don't push past 80mm */
+  box-sizing: border-box;
+  max-width: 80mm;
+  width: 80mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 8px 6px 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #000;
+  font-weight: 900;
+  border: 1px solid #ccc;
+  font-family: "Courier New", Courier, monospace;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .invoice-container .shop-name {
-font-family: "Playfair Display", serif;
-font-size: 28px;
-font-weight: 700;
-letter-spacing: 1px;
-text-align: center;
-margin: 0 0 6px;
-color: #000;
-text-shadow: 1px 1px 0 #999;
-text-transform: uppercase;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 0 0 6px;
+  color: #000;
+  text-shadow: 1px 1px 0 #999;
+  text-transform: uppercase;
 }
 
 .invoice-container .shop-address {
-text-align: center;
-font-size: 14px;
-font-weight: 800;
-line-height: 1.35;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .invoice-container .shop-phone {
-text-align: center;
-font-size: 15px;
-font-weight: 900;
-margin: 3px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  margin: 3px 0;
 }
 
 .invoice-container hr {
-border: none;
-border-top: 2px dashed #000;
-margin: 8px 0;
-opacity: 0.9;
+  border: none;
+  border-top: 2px dashed #000;
+  margin: 8px 0;
+  opacity: 0.9;
 }
 
 .invoice-container .bill-row {
-display: flex;
-justify-content: space-between;
-font-size: 15px;
-font-weight: 900;
-margin: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 900;
+  margin: 4px 0;
 }
 
 .invoice-container table {
-width: 100%;
-border-collapse: collapse;
-font-size: 16px;
-font-weight: 800;
-margin: 8px 0;
-table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 8px 0;
+  table-layout: fixed;
 }
 
 .invoice-container th,
 .invoice-container td {
-padding: 5px 2px;
-border-bottom: 1.5px dotted #666;
-word-wrap: break-word;
-overflow-wrap: break-word;
+  padding: 5px 2px;
+  border-bottom: 1.5px dotted #666;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .invoice-container th {
-text-align: left;
-font-weight: 900;
-border-bottom: 2.5px solid #000;
-font-size: 14px;
-text-transform: uppercase;
-letter-spacing: 0.5px;
+  text-align: left;
+  font-weight: 900;
+  border-bottom: 2.5px solid #000;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .invoice-container .text-right {
-text-align: right;
+  text-align: right;
 }
 
 .invoice-item-name {
-text-transform: uppercase;
-font-weight: 900;
-font-size: 17px;
-letter-spacing: 0.3px;
-text-align: left !important;
-line-height: 1.3;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.3px;
+  text-align: left !important;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .invoice-container .footer-line {
-display: flex;
-justify-content: space-between;
-font-weight: 900;
-margin: 5px 0;
-font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 900;
+  margin: 5px 0;
+  font-size: 17px;
 }
 
 .invoice-container .total-line {
-font-weight: 900;
-font-size: 20px;
-border-top: 3px solid #000;
-padding-top: 7px;
-margin-top: 7px;
-letter-spacing: 0.5px;
+  font-weight: 900;
+  font-size: 20px;
+  border-top: 3px solid #000;
+  padding-top: 7px;
+  margin-top: 7px;
+  letter-spacing: 0.5px;
 }
 
 .invoice-container .thanks {
-text-align: center;
-font-weight: 900;
-margin-top: 14px;
-font-size: 17px;
-letter-spacing: 1px;
+  text-align: center;
+  font-weight: 900;
+  margin-top: 14px;
+  font-size: 17px;
+  letter-spacing: 1px;
 }
 
 .print-btn {
-text-align: center;
-margin-top: 14px;
+  text-align: center;
+  margin-top: 14px;
 }
 
 .print-btn button {
-background: #000;
-color: #fff;
-border: none;
-padding: 8px 20px;
-font-size: 14px;
-font-weight: bold;
-cursor: pointer;
-border-radius: 4px;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
 }
-
 .print-btn button:hover {
-background: #333;
+  background: #333;
 }
 
 /* ============================
-PRINT
-============================ */
+   PRINT
+   ============================ */
 @media print {
-.no-print {
-display: none;
-}
-body {
-padding: 0;
-background: #fff;
-}
-.print-btn {
-display: none;
-}
-.invoice-container {
-border: none;
-}
+  .no-print {
+    display: none !important;
+  }
+  body {
+    padding: 0;
+    background: #fff;
+  }
+  .print-btn {
+    display: none;
+  }
+  .invoice-container {
+    border: none !important;
+    /* Force exact thermal width — prevents PDF clipping */
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
 }

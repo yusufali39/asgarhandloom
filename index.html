@@ -60,7 +60,7 @@
                       <label for="item-qty" class="form-label">
                         <i class="fas fa-hashtag"></i> Qty
                       </label>
-                      <input type="text" class="form-control ui-input" id="item-qty" placeholder="Qty" />
+                      <input type="number" class="form-control ui-input" id="item-qty" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="Qty" />
                     </div>
                   </div>
                   <div class="col-6">
@@ -68,7 +68,7 @@
                       <label for="item-price" class="form-label">
                         <i class="fas fa-rupee-sign"></i> Price
                       </label>
-                      <input type="text" class="form-control ui-input" id="item-price" placeholder="Price" />
+                      <input type="number" class="form-control ui-input" id="item-price" inputmode="decimal" step="any" placeholder="Price" />
                     </div>
                   </div>
                 </div>
@@ -120,11 +120,11 @@
 
               <div class="form-group mb-2">
                 <label for="prev-dues" class="form-label">Prev Dues</label>
-                <input type="text" class="form-control ui-input" id="prev-dues" placeholder="0" />
+                <input type="number" class="form-control ui-input" id="prev-dues" inputmode="decimal" step="any" placeholder="0" />
               </div>
               <div class="form-group mb-2">
                 <label for="amount-paid" class="form-label">Amount Paid</label>
-                <input type="text" class="form-control ui-input" id="amount-paid" placeholder="0" />
+                <input type="number" class="form-control ui-input" id="amount-paid" inputmode="decimal" step="any" placeholder="0" />
               </div>
 
               <div class="summary-row due-row">

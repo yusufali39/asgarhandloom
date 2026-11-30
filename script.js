@@ -221,7 +221,8 @@ $(document).ready(function () {
     invoiceHtml += `
           </tbody>
         </table>
-        <div class="footer-line "><span>T QTY:</span><span>${totalQty}</span></div>
+<div class="footer-line"><span>T QTY:</span><span class="qty-center">${totalQty}</span><span></span></div>
+
         <div class="footer-line total-line"><span>OLD DUES:</span><span>₹${Math.round(prevDues)}</span></div>
         <div class="footer-line"><span>TOTAL:</span><span>₹${Math.round(totalAmt)}</span></div>
         <div class="footer-line"><span>AMT PAID:</span><span>₹${Math.round(amountPaid)}</span></div>
@@ -326,9 +327,12 @@ $(document).ready(function () {
               justify-content: space-between;
               font-weight: 900;
               margin: 0px 0;
-              font-size: 23px;
+              font-size: 20px;
             }
-              
+              .footer-line .qty-center {
+  text-align: left;
+  flex: 1;
+}
             
             .total-line {
               font-weight: 900;

@@ -182,7 +182,6 @@ $(document).ready(function () {
      alt="logo" style="max-width:100%; height:auto; display:block; margin:0 auto;" /> </h3>
 
         <div class="bill-row">
-          <span></span>
           <span>TM: ${timeStr}</span>
           <span>${dateStr}</span>
         </div>
@@ -201,7 +200,7 @@ $(document).ready(function () {
               <th style="width:40%;">ITEMS</th>
               <th style="width:12%; text-align:right;">QTY</th>
               <th style="width:19%; text-align:right;">RATE</th>
-              <th style="width:19%; text-align:right;">AMNT</th>
+              <th style="width:23%; text-align:right;">AMNT</th>
             </tr>
           </thead>
           <tbody>
@@ -222,11 +221,11 @@ $(document).ready(function () {
     invoiceHtml += `
           </tbody>
         </table>
-        <div class="footer-line"><span>T QTY:</span><span>${totalQty}</span></div>
-        <div class="footer-line total-line"><span>Prev. Dues:</span><span>₹${Math.round(prevDues)}</span></div>
+        <div class="footer-line "><span>T QTY:</span><span>${totalQty}</span></div>
+        <div class="footer-line total-line"><span>OLD DUES:</span><span>₹${Math.round(prevDues)}</span></div>
         <div class="footer-line"><span>TOTAL:</span><span>₹${Math.round(totalAmt)}</span></div>
-        <div class="footer-line"><span>Amount Paid:</span><span>₹${Math.round(amountPaid)}</span></div>
-        <div class="footer-line"><span>Current Due:</span><span>₹${Math.round(currentDue)}</span></div>
+        <div class="footer-line"><span>AMT PAID:</span><span>₹${Math.round(amountPaid)}</span></div>
+        <div class="footer-line"><span>CURR DUES:</span><span>₹${Math.round(currentDue)}</span></div>
         <hr />
         <div class="thanks">THANKS FOR VISIT</div>
         <div class="print-btn">
@@ -326,16 +325,18 @@ $(document).ready(function () {
               display: flex;
               justify-content: space-between;
               font-weight: 900;
-              margin: 5px 0;
-              font-size: 17px;
+              margin: 0px 0;
+              font-size: 23px;
             }
+              
+            
             .total-line {
               font-weight: 900;
-              font-size: 20px;
+              font-size: 17px;
               border-top: 3px solid #000;
-              padding-top: 5px;
-              margin-top: 5px;
-              letter-spacing: 0.2px;
+              padding-top: 0px;
+              margin-top: 0px;
+              letter-spacing: 0.1px;
             }
             .thanks {
               text-align: center;
